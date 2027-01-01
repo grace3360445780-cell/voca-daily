@@ -139,6 +139,7 @@
     x: '<path d="M6 6l12 12M18 6L6 18"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
     next: '<path d="M9 5l7 7-7 7"/>',
+    diag: '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M9.8 9.8L6.4 6.4M14.2 9.8l3.4-3.4M9.8 14.2l-3.4 3.4M14.2 14.2l3.4 3.4"/>',
     sound: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
     undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>'
@@ -190,6 +191,13 @@
     memo: `<path d="M10 7h22l7 7v27H10z" fill="${PA}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 7v7h7" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/><path d="M18 21l12 12M30 21L18 33" stroke="${PT}" stroke-width="3.4" stroke-linecap="round"/>`,
     cal: `<rect x="8" y="11" width="32" height="29" rx="4" fill="${PA}" stroke="${INK}" stroke-width="2.6"/><path d="M8 19h32" stroke="${INK}" stroke-width="2.6"/><path d="M16 7v8M32 7v8" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="29" r="5" fill="${PT}"/>`
   };
+  // 도표 썸네일: 접속사(두 문장을 잇기) · 전치사(상자 안 위치) · 숙어(두 조각 한 덩어리)
+  const SO = `stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`;
+  Object.assign(art, {
+    conn: `<rect x="4" y="13" width="15" height="22" rx="5" fill="${PA}" ${SO}/><rect x="29" y="13" width="15" height="22" rx="5" fill="${PT}" ${SO}/><path d="M19 24h10" ${SO}/><circle cx="24" cy="24" r="3.4" fill="var(--soft)" ${SO}/>`,
+    prep: `<rect x="7" y="15" width="34" height="26" rx="6" fill="${PA}" ${SO}/><circle cx="24" cy="29" r="6" fill="${PT}" ${SO}/><path d="M24 4v9M20 9.5l4 4 4-4" fill="none" ${SO}/>`,
+    idiom: `<path d="M6 12h15v7a3 3 0 1 0 0 6v11H6z" fill="${PT}" ${SO}/><path d="M24 12h18v24H24V25a3 3 0 1 1 0-6z" fill="${PA}" ${SO}/>`
+  });
   const drawn = (name, cls = "art") => `<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true">${art[name]}</svg>`;
   // 픽셀 도장 (해바라기씨 모양 8×8)
   const PIX = ["...##...", "..#..#..", ".#.##.#.", ".#.##.#.", ".#.##.#.", ".#.##.#.", "..#..#..", "...##..."];
@@ -226,7 +234,7 @@
   }
   function closeSheet() { const sh = $("#sheet"); sh.classList.remove("open"); sh.innerHTML = ""; }
   function nav(active) {
-    const items = [["home", "홈", "home"], ["days", "Day", "book"], ["test", "테스트", "quiz"], ["notes", "노트", "note"], ["search", "검색", "search"]];
+    const items = [["home", "홈", "home"], ["days", "Day", "book"], ["charts", "도표", "diag"], ["test", "테스트", "quiz"], ["notes", "노트", "note"], ["search", "검색", "search"]];
     const wc = Object.keys(S.wrong).length;
     return `<nav class="tabbar"><div class="rail-logo">${hamster("happy", "rail-ham")}</div>${items.map(([r, label, icon]) =>
       `<a href="#${r}" class="${active === r ? "on" : ""}">${svg(icon)}<span>${label}</span>${r === "notes" && wc ? `<b class="badge">${wc > 99 ? "99+" : wc}</b>` : ""}</a>`).join("")}
@@ -621,6 +629,40 @@
     if (!lastQ) q.focus();
   }
 
+  /* ---------- 도표: 뜻별로 묶어 보는 정리 (외우는 기능 없음) ---------- */
+  const DG = window.VD_DIAG || [], DGI = Object.fromEntries(DG.map(d => [d.id, d]));
+  const SECS = [["conn", "접속사 · 접속부사", "같은 뜻끼리, 품사만 다른 짝"], ["prep", "전치사", "뜻으로 고르는 전치사 어휘"], ["idiom", "숙어 · 짝 표현", "통째로 나오는 덩어리"]];
+  const SECN = Object.fromEntries(SECS.map(x => [x[0], x[1]]));
+  // 단어장에서 같은 표현 찾기: 그대로 → be 빼고 → 끝 전치사 빼고 (be eligible for → eligible)
+  let WIDX = null;
+  const wnorm = t => t.toLowerCase().replace(/\s*\((that|for)\)/g, "").replace(/\s+(do|-ing)$/, "").trim();
+  function findWord(en) {
+    if (!WIDX) { WIDX = {}; W.forEach(w => w.en.toLowerCase().split(/\s*[\/,]\s*/).forEach(v => { const k = wnorm(v); if (k && !WIDX[k]) WIDX[k] = w; })); }
+    const k = wnorm(en), k2 = k.replace(/^be /, ""), k3 = k2.split(" ").length === 2 ? k2.split(" ")[0] : "";
+    return WIDX[k] || WIDX[k2] || (k3 && k3.length > 3 ? WIDX[k3] : null);
+  }
+  const bold = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  function viewCharts() {
+    page("charts", `<header class="top"><h1>도표</h1></header>
+      <p class="small muted" style="margin:0 4px 10px">토익에 자주 나오는 접속사 · 전치사 · 숙어를 뜻별로 묶었어요. 외우는 곳이 아니라 Day에서 외운 걸 한눈에 다시 보는 정리표예요. 단어장에 있는 표현에는 Day 표시가 붙어요.</p>
+      ${SECS.map(([sec, name, sub]) => { const ds = DG.filter(d => d.sec === sec); return `<div class="dhead">${drawn(sec, "dth-s")}${esc(name)} <i>${esc(sub)}</i></div>
+        <div class="dmap">${ds.map(d => { const n = d.rows.filter(r => findWord(r[0])).length; return `<a class="dtile" href="#chart/${d.id}"><b>${esc(d.t)}</b><span class="tiny muted">${esc(d.d)}</span><span class="dcount">${d.rows.length}개${n ? ` · 단어장 ${n}` : ""}</span></a>`; }).join("")}</div>`; }).join("")}`);
+  }
+  function viewChart(id) {
+    const d = DGI[id]; if (!d) { location.hash = "#charts"; return; }
+    const k = DG.indexOf(d), prev = DG[(k + DG.length - 1) % DG.length], nxt = DG[(k + 1) % DG.length];
+    page("charts", `
+      <header class="top"><a class="iconbtn" href="#charts" aria-label="뒤로">${svg("back")}</a><h1>${esc(d.t)}</h1><span style="width:42px"></span></header>
+      <p class="muted" style="text-align:center;margin:0 0 12px">${esc(SECN[d.sec])} · ${esc(d.d)}</p>
+      <section class="card"><ul class="dlist">${d.rows.map(([en, pos, ko, ex]) => { const w = findWord(en); return `<li>
+        <div class="dl-h"><div class="dl-main"><b class="dl-en">${esc(en)}</b>${pos ? `<i class="dpos">${esc(pos)}</i>` : ""}<span class="dl-ko">${esc(ko)}</span>
+          ${w ? `<button class="dday" data-act="dword" data-id="${w.id}">${esc(LVNAME[w.lv])} Day ${w.day}</button>` : ""}</div>
+          <button class="iconbtn sm" data-act="say-t" data-t="${esc(en.replace(/\(.*?\)/g, ""))}" aria-label="듣기">${svg("sound")}</button></div>
+        <p class="dl-ex">${esc(ex)}</p></li>`; }).join("")}</ul></section>
+      ${d.note ? `<div class="dnote"><span class="dlbl">꼭 기억할 것</span><ul>${d.note.map(x => `<li>${bold(x)}</li>`).join("")}</ul></div>` : ""}
+      <div class="btns2"><a class="btn" href="#chart/${prev.id}">${svg("back")}${esc(prev.t)}</a><a class="btn" href="#chart/${nxt.id}">${esc(nxt.t)}${svg("next")}</a></div>`);
+  }
+
   /* ---------- 설정 ---------- */
   let resetArm = false, fixR = 0, fixD = 0;
   function openSettings() {
@@ -701,6 +743,8 @@
         if (!resetArm) { resetArm = true; openSettings(); break; }
         resetArm = false; S = fresh(); save(); applyTheme(); closeSheet(); toast("기록을 초기화했어요"); location.hash = "#home"; route(); break;
       case "say": speak(BY_ID[el.dataset.id].en); break;
+      case "say-t": speak(el.dataset.t); break;
+      case "dword": { const w = BY_ID[el.dataset.id]; if (w) sheet(`<h2>단어장에서</h2><ul class="wlist">${wordRow(w, true)}</ul><button class="btn block" data-act="go" data-v="#day/${w.day}">Day ${w.day} 보기</button>`); break; }
       case "star": {
         const id = el.dataset.id; if (S.star[id]) delete S.star[id]; else S.star[id] = Date.now();
         save(); el.classList.toggle("on", !!S.star[id]); break;
@@ -779,6 +823,8 @@
       case "trun": viewTestRun(); break;
       case "notes": viewNotes(a); break;
       case "search": viewSearch(); break;
+      case "charts": viewCharts(); break;
+      case "chart": viewChart(a); break;
       default: viewHome();
     }
   }
