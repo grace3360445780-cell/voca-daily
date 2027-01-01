@@ -9,11 +9,11 @@
   --line: #E4DCD5;      /* ink 14% */
   --muted: #897F7E;     /* ink 60% */
   --deep: #BF566C;      /* point + ink */
-  --edge: #964A5A;      /* 체리 브라운: point 55% + ink 45%. 테두리·선택 표시 */
+  --edge: #C0746A;      /* 연한 붉은 갈색. 테두리·선택 표시 */
   --fur: #F6CACC;       /* point 30% */
   --fur2: #EEA4AF;      /* point 55% */
   --on-point: #FFF8EF;
-  --h-ink: #4E2B35; --h-edge: #964A5A; --h-point: #E0607A; --h-paper: #FFF8EF; --h-fur: #F6CACC; --h-fur2: #EEA4AF;
+  --h-ink: #4E2B35; --h-edge: #C0746A; --h-point: #E0607A; --h-paper: #FFF8EF; --h-fur: #F6CACC; --h-fur2: #EEA4AF;
   --font: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --rail: 0px;
   color-scheme: light;
@@ -21,13 +21,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #31272B; --point: #F0849A; --ink: #FFF8EF;
-    --bg: #241C1F; --soft: #4A2F36; --line: #4A3F43; --muted: #B8ABA8; --deep: #C9637C; --edge: #E39AA8;
+    --bg: #241C1F; --soft: #4A2F36; --line: #4A3F43; --muted: #B8ABA8; --deep: #C9637C; --edge: #E8A89D;
     --fur: #C99CA2; --fur2: #B97984; --on-point: #2A1F23; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #31272B; --point: #F0849A; --ink: #FFF8EF;
-  --bg: #241C1F; --soft: #4A2F36; --line: #4A3F43; --muted: #B8ABA8; --deep: #C9637C; --edge: #E39AA8;
+  --bg: #241C1F; --soft: #4A2F36; --line: #4A3F43; --muted: #B8ABA8; --deep: #C9637C; --edge: #E8A89D;
   --fur: #C99CA2; --fur2: #B97984; --on-point: #2A1F23; color-scheme: dark;
 }
 

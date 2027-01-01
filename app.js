@@ -153,33 +153,38 @@
   // 햄스터는 어두운 화면에서도 색이 그대로입니다
   const H = { ink: "var(--h-ink)", edge: "var(--h-edge)", pt: "var(--h-point)", pa: "var(--h-paper)", fur: "var(--h-fur)", fur2: "var(--h-fur2)" };
   function hamster(mood, cls) {
-    const INK = H.ink, PT = H.pt, PA = H.pa, FUR = H.fur, FUR2 = H.fur2;
-    const sw = 'stroke="' + H.edge + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+    // 새 보리: 볼주머니가 빵빵한 둥근 몸, 얇은 붉은 갈색 윤곽, 해바라기씨를 두 손으로 든 모습
+    const E = H.edge, EY = H.ink, PT = H.pt, PA = H.pa, FUR = H.fur, FUR2 = H.fur2;
+    const ln = `stroke="${E}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"`;
+    const body = "M60 26C86 26 100 44 100 68C100 94 84 110 60 110C36 110 20 94 20 68C20 44 34 26 60 26Z";
     const eyes = {
-      happy: `<circle cx="45" cy="62" r="4.4" fill="${INK}"/><circle cx="75" cy="62" r="4.4" fill="${INK}"/><circle cx="46.5" cy="60.5" r="1.4" fill="${PA}"/><circle cx="76.5" cy="60.5" r="1.4" fill="${PA}"/>`,
-      cheer: `<path d="M40 64q5-7 10 0M70 64q5-7 10 0" ${sw} fill="none"/>`,
-      sleep: `<path d="M40 62q5 5 10 0M70 62q5 5 10 0" ${sw} fill="none"/>`,
-      sad: `<circle cx="45" cy="63" r="4" fill="${INK}"/><circle cx="75" cy="63" r="4" fill="${INK}"/><path d="M39 58l9-4M81 58l-9-4" ${sw} stroke-width="2.4" fill="none"/>`
+      happy: `<ellipse cx="46" cy="63" rx="4.3" ry="5" fill="${EY}"/><ellipse cx="74" cy="63" rx="4.3" ry="5" fill="${EY}"/><circle cx="47.6" cy="61" r="1.6" fill="#fff"/><circle cx="75.6" cy="61" r="1.6" fill="#fff"/>`,
+      cheer: `<path d="M41 64q5-7 10 0M69 64q5-7 10 0" stroke="${EY}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`,
+      sleep: `<path d="M41 62q5 5 10 0M69 62q5 5 10 0" stroke="${EY}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`,
+      sad: `<ellipse cx="46" cy="64" rx="4" ry="4.6" fill="${EY}"/><ellipse cx="74" cy="64" rx="4" ry="4.6" fill="${EY}"/><circle cx="47.4" cy="62.4" r="1.4" fill="#fff"/><circle cx="75.4" cy="62.4" r="1.4" fill="#fff"/><path d="M40 56.5l8-3M80 56.5l-8-3" ${ln}/>`
     }[mood];
     const mouth = {
-      happy: `<path d="M54 75q6 6 12 0" ${sw} stroke-width="2.6" fill="none"/>`,
-      cheer: `<path d="M52 74q8 12 16 0z" fill="${PT}" ${sw} stroke-width="2.4"/>`,
-      sleep: `<ellipse cx="60" cy="77" rx="3" ry="2.4" fill="${INK}"/>`,
-      sad: `<path d="M54 79q6-5 12 0" ${sw} stroke-width="2.6" fill="none"/>`
+      happy: `<path d="M54 74q3 4 6 0q3 4 6 0" ${ln} fill="none"/>`,
+      cheer: `<path d="M54 73q6 10 12 0z" fill="${PT}" ${ln}/>`,
+      sleep: `<ellipse cx="60" cy="76" rx="2.4" ry="2" fill="${E}"/>`,
+      sad: `<path d="M55 78q5-4 10 0" ${ln} fill="none"/>`
     }[mood];
     const deco = mood === "cheer"
-      ? `<path d="M14 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="${PT}"/><path d="M104 16l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="${PT}"/>`
-      : mood === "sleep" ? `<text x="92" y="30" font-size="16" font-family="Jua, sans-serif" fill="${INK}" opacity=".5">z</text><text x="102" y="18" font-size="12" font-family="Jua, sans-serif" fill="${INK}" opacity=".5">z</text>`
-      : mood === "sad" ? `<path d="M86 67q3 5 0 9q-3-4 0-9z" fill="${PA}" ${sw} stroke-width="2"/>` : "";
+      ? `<path d="M12 34l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="${PT}"/><path d="M106 20l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="${PT}"/>`
+      : mood === "sleep" ? `<text x="94" y="30" font-size="15" font-family="Jua, sans-serif" fill="${E}">z</text><text x="104" y="19" font-size="11" font-family="Jua, sans-serif" fill="${E}">z</text>`
+      : mood === "sad" ? `<path d="M85 68q3 5 0 8.5q-3-3.5 0-8.5z" fill="#fff" ${ln} stroke-width="1.6"/>` : "";
     return `<svg class="${cls || "mascot"}" viewBox="0 0 120 120" aria-hidden="true">
-      <circle cx="33" cy="33" r="12.5" fill="${FUR2}" ${sw}/><circle cx="33" cy="33" r="6" fill="${PT}" opacity=".55"/>
-      <circle cx="87" cy="33" r="12.5" fill="${FUR2}" ${sw}/><circle cx="87" cy="33" r="6" fill="${PT}" opacity=".55"/>
-      <path d="M60 29c26 0 45 17 45 41s-20 40-45 40-45-16-45-40 19-41 45-41z" fill="${FUR}" ${sw}/>
-      <path d="M60 62c16 0 28 10 28 23s-12 24-28 24-28-11-28-24 12-23 28-23z" fill="${PA}"/>
-      <ellipse cx="34" cy="74" rx="7" ry="4.4" fill="${PT}" opacity=".45"/><ellipse cx="86" cy="74" rx="7" ry="4.4" fill="${PT}" opacity=".45"/>
-      ${eyes}<path d="M57 69h6l-3 3z" fill="${INK}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>${mouth}
-      <rect x="44" y="89" width="32" height="21" rx="3" fill="${PA}" ${sw} stroke-width="2.6"/><path d="M50 96h20M50 102h12" stroke="${PT}" stroke-width="2.6" stroke-linecap="round"/>
-      <ellipse cx="44" cy="99" rx="7" ry="6" fill="${FUR2}" ${sw} stroke-width="2.6"/><ellipse cx="76" cy="99" rx="7" ry="6" fill="${FUR2}" ${sw} stroke-width="2.6"/>
+      <ellipse cx="38" cy="31" rx="10" ry="9.5" fill="${FUR2}" ${ln}/><ellipse cx="38" cy="32" rx="5" ry="4.6" fill="${PT}" opacity=".45"/>
+      <ellipse cx="82" cy="31" rx="10" ry="9.5" fill="${FUR2}" ${ln}/><ellipse cx="82" cy="32" rx="5" ry="4.6" fill="${PT}" opacity=".45"/>
+      <ellipse cx="44" cy="109" rx="8" ry="5" fill="${FUR2}" ${ln}/><ellipse cx="76" cy="109" rx="8" ry="5" fill="${FUR2}" ${ln}/>
+      <circle cx="24" cy="76" r="14" fill="${FUR}" ${ln}/><circle cx="96" cy="76" r="14" fill="${FUR}" ${ln}/>
+      <path d="${body}" fill="${FUR}" ${ln}/>
+      <circle cx="24" cy="76" r="12.8" fill="${FUR}"/><circle cx="96" cy="76" r="12.8" fill="${FUR}"/>
+      <path d="M60 58c19 0 31 12 31 27s-13 23-31 23-31-8-31-23 12-27 31-27z" fill="${PA}"/>
+      <ellipse cx="34" cy="75" rx="7" ry="4.5" fill="${PT}" opacity=".35"/><ellipse cx="86" cy="75" rx="7" ry="4.5" fill="${PT}" opacity=".35"/>
+      ${eyes}<ellipse cx="60" cy="70" rx="3" ry="2.2" fill="${PT}"/>${mouth}
+      <path d="M60 80c6 5 8 12 5 18-1.5 3-3.5 4.5-5 4.5s-3.5-1.5-5-4.5c-3-6-1-13 5-18z" fill="${E}"/><path d="M60 85v14M56.6 88.5q-.8 5 .8 9M63.4 88.5q.8 5-.8 9" stroke="${PA}" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="50" cy="93" rx="6" ry="5" fill="${FUR2}" ${ln}/><ellipse cx="70" cy="93" rx="6" ry="5" fill="${FUR2}" ${ln}/>
       ${deco}</svg>`;
   }
   // 작은 손그림: 해바라기씨(연속), 도장(완료 Day), 쪽지(오답), 달력(복습)
