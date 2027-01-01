@@ -367,3 +367,6 @@ select.search { margin-bottom: 0; }
   .dlist li { break-inside: avoid; }
 }
 @media (max-width: 360px) { .dmap { grid-template-columns: 1fr; } }
+.dlist.pairs li { padding: 10px 12px; margin: 0 0 10px; border: 2px solid var(--line); border-radius: 16px; }
+.dlist.pairs li:first-child { padding-top: 10px; }
+.dlist.pairs .dl-row + .dl-row { margin-top: 8px; padding-top: 8px; border-top: 2px dashed var(--line); }

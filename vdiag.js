@@ -1,6 +1,6 @@
 /* 보카 데일리 · 도표: 토익에 자주 나오는 접속사 · 전치사 · 숙어를 뜻별로 묶어 보는 정리
    외우는 기능 없이 보기만 해요. 단어장에 있는 표현에는 Day 표시가 붙어요.
-   sec: conn(접속사 · 접속부사) · prep(전치사) · idiom(숙어 · 짝 표현)
+   sec: conn(접속사 · 접속부사) · prep(전치사) · idiom(숙어 · 짝 표현) · conf(헷갈리는 단어 쌍, pairs: 두 줄씩 한 쌍)
    rows: [표현, 품사(접 · 전 · 부 · 구), 뜻, 예문] — 예문은 모두 이 앱을 위해 새로 쓴 것입니다. */
 window.VD_DIAG = [
   { id: "c1", sec: "conn", th: "scale", t: "양보 · 대조", d: "~에도 불구하고, 반면에", rows: [
@@ -253,5 +253,95 @@ window.VD_DIAG = [
     ["up to date", "", "최신의", "Keep your contact details up to date."],
     ["at the latest", "", "늦어도", "Send it by Friday at the latest."],
     ["first come, first served", "", "선착순", "Seats are first come, first served."]
-  ] }
+  ] },
+  { id: "i5", sec: "idiom", th: "pair", t: "부사 + 형용사 · 동사 짝", d: "빈칸 부사를 뜻으로 고르는 문제에 나오는 짝", rows: [
+    ["highly recommended", "", "적극 추천되는", "The restaurant is highly recommended."],
+    ["readily available", "", "쉽게 구할 수 있는", "Parts are readily available online."],
+    ["fully refundable", "", "전액 환불 가능한", "Tickets are fully refundable."],
+    ["widely used", "", "널리 쓰이는", "The software is widely used in banks."],
+    ["newly renovated", "", "새로 단장한", "The lobby was newly renovated."],
+    ["conveniently located", "", "편리한 곳에 있는", "The hotel is conveniently located near the station."],
+    ["strictly prohibited", "", "엄격히 금지된", "Smoking is strictly prohibited."],
+    ["temporarily closed", "", "임시로 문을 닫은", "The pool is temporarily closed."],
+    ["carefully reviewed", "", "꼼꼼히 검토된", "All applications are carefully reviewed."],
+    ["significantly increase", "", "크게 늘다", "Sales increased significantly last quarter."],
+    ["steadily grow", "", "꾸준히 성장하다", "The company has grown steadily."],
+    ["respond promptly", "", "신속히 답하다", "Please respond promptly to this email."],
+    ["reasonably priced", "", "가격이 적당한", "The rooms are reasonably priced."],
+    ["tentatively scheduled", "", "잠정적으로 예정된", "The meeting is tentatively scheduled for May 3."],
+    ["briefly discuss", "", "간단히 논의하다", "Let's briefly discuss the budget."],
+    ["frequently asked", "", "자주 묻는", "See the frequently asked questions."],
+    ["well attended", "", "참석자가 많은", "The seminar was well attended."],
+    ["heavily discounted", "", "크게 할인된", "Winter coats are heavily discounted."],
+    ["increasingly popular", "", "점점 인기 있는", "Online classes are increasingly popular."],
+    ["exclusively available", "", "독점으로 판매되는", "The model is exclusively available online."]
+  ], note: ["보기 부사 4개가 모두 문법적으로 맞으면 **뒤 단어와의 짝**으로 골라요: **highly** recommended (O) / greatly recommended (X)"] },
+  { id: "i6", sec: "idiom", th: "pair", t: "형용사 + 명사 짝", d: "채용 · 안내문 · 이메일에 자주 나오는 덩어리", rows: [
+    ["competitive salary", "", "경쟁력 있는 급여", "We offer a competitive salary."],
+    ["extensive experience", "", "폭넓은 경험", "Applicants must have extensive experience in sales."],
+    ["valid ID", "", "유효한 신분증", "Please bring a valid ID."],
+    ["prior approval", "", "사전 승인", "Overtime requires prior approval."],
+    ["advance notice", "", "사전 통지", "Give two weeks' advance notice."],
+    ["sufficient funds", "", "충분한 자금", "There are not sufficient funds in the account."],
+    ["considerable amount", "", "상당한 양", "It took a considerable amount of time."],
+    ["a wide range of", "", "다양한", "We carry a wide range of products."],
+    ["detailed information", "", "자세한 정보", "Visit our website for detailed information."],
+    ["further information", "", "추가 정보", "For further information, contact Ms. Cho."],
+    ["annual conference", "", "연례 회의", "The annual conference is held in June."],
+    ["outstanding balance", "", "미지불 잔액", "Please pay the outstanding balance."],
+    ["preliminary results", "", "예비 결과", "The preliminary results look promising."],
+    ["potential customers", "", "잠재 고객", "The event attracted many potential customers."],
+    ["qualified candidates", "", "자격을 갖춘 지원자", "Only qualified candidates will be contacted."],
+    ["immediate supervisor", "", "직속 상사", "Report to your immediate supervisor."],
+    ["flexible schedule", "", "유연한 근무 일정", "The job offers a flexible schedule."],
+    ["limited time", "", "한정된 기간", "The offer is available for a limited time."],
+    ["mandatory training", "", "의무 교육", "All new staff must attend mandatory training."],
+    ["customer satisfaction", "", "고객 만족", "Customer satisfaction is our top priority."]
+  ] },
+
+  { id: "x1", sec: "conf", th: "twin", pairs: true, t: "헷갈리는 동사 · 명사 쌍", d: "철자가 비슷해 보기에 함께 나오는 것", rows: [
+    ["affect", "동", "~에 영향을 주다", "The storm affected flights."],
+    ["effect", "명", "영향 · 효과", "The new rule had a positive effect."],
+    ["adapt", "동", "적응하다 · 맞추다", "We adapted the plan to the budget."],
+    ["adopt", "동", "채택하다", "The board adopted the proposal."],
+    ["precede", "동", "~에 앞서다", "A reception will precede the dinner."],
+    ["proceed", "동", "진행하다 · 나아가다", "Please proceed to Gate 5."],
+    ["ensure", "동", "확실히 하다", "Please ensure that the door is locked."],
+    ["insure", "동", "보험에 들다", "The package is insured for $500."],
+    ["rise", "동", "오르다 (목적어 없음)", "Prices rose by 5%."],
+    ["raise", "동", "올리다 (목적어 있음)", "The company raised prices."],
+    ["access", "명 · 동", "접근 · 이용하다", "Staff can access the files online."],
+    ["assess", "동", "평가하다", "We need to assess the damage."],
+    ["complement", "동 · 명", "보완하다 · 보완물", "The wine complements the meal."],
+    ["compliment", "동 · 명", "칭찬하다 · 칭찬", "She complimented his presentation."],
+    ["personal", "형", "개인의", "Do not make personal calls at work."],
+    ["personnel", "명", "인사부 · 직원들", "Contact the personnel department."],
+    ["expand", "동", "확장하다 (규모)", "The firm plans to expand into Europe."],
+    ["extend", "동", "연장하다 (기간) · 베풀다", "We extended the deadline by a week."],
+    ["prospect", "명", "가망 · 전망", "The job has good prospects."],
+    ["perspective", "명", "관점", "Let's look at it from the customer's perspective."]
+  ], note: ["**rise**는 목적어 없이 (Prices rose), **raise**는 목적어와 함께 (raise prices).", "**expand**는 크기를, **extend**는 기간을 늘려요."] },
+  { id: "x2", sec: "conf", th: "twin", pairs: true, t: "모양이 비슷한 형용사 쌍", d: "끝만 다르고 뜻은 전혀 다른 것", rows: [
+    ["considerable", "형", "상당한", "The project took a considerable amount of time."],
+    ["considerate", "형", "사려 깊은", "It was considerate of you to call."],
+    ["economic", "형", "경제의", "The economic outlook is positive."],
+    ["economical", "형", "경제적인 · 절약되는", "This car is very economical."],
+    ["successful", "형", "성공적인", "The launch was successful."],
+    ["successive", "형", "연속적인", "Sales rose for three successive years."],
+    ["respectful", "형", "공손한", "Please be respectful to other guests."],
+    ["respective", "형", "각각의", "They returned to their respective offices."],
+    ["reliable", "형", "믿을 만한", "We need a reliable supplier."],
+    ["reliant", "형", "의존하는 (on)", "The town is reliant on tourism."],
+    ["comprehensive", "형", "포괄적인", "The guide gives a comprehensive overview."],
+    ["comprehensible", "형", "이해할 수 있는", "The manual is easily comprehensible."],
+    ["sensible", "형", "분별 있는 · 합리적인", "That's a sensible decision."],
+    ["sensitive", "형", "민감한", "Handle sensitive data with care."],
+    ["industrial", "형", "산업의", "The factory is in an industrial area."],
+    ["industrious", "형", "부지런한", "She is an industrious worker."],
+    ["confident", "형", "자신 있는", "We are confident that sales will rise."],
+    ["confidential", "형", "기밀의", "This report is strictly confidential."],
+    ["valuable", "형", "귀중한", "Thank you for your valuable feedback."],
+    ["invaluable", "형", "매우 귀중한 (반대말 아님)", "Her advice was invaluable."]
+  ], note: ["**invaluable**은 '가치 없는'이 아니라 '**값을 매길 수 없을 만큼 귀중한**'이에요."] }
+
 ];

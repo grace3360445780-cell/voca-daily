@@ -196,6 +196,7 @@
   Object.assign(art, {
     conn: `<rect x="4" y="13" width="15" height="22" rx="5" fill="${PA}" ${SO}/><rect x="29" y="13" width="15" height="22" rx="5" fill="${PT}" ${SO}/><path d="M19 24h10" ${SO}/><circle cx="24" cy="24" r="3.4" fill="var(--soft)" ${SO}/>`,
     prep: `<rect x="7" y="15" width="34" height="26" rx="6" fill="${PA}" ${SO}/><circle cx="24" cy="29" r="6" fill="${PT}" ${SO}/><path d="M24 4v9M20 9.5l4 4 4-4" fill="none" ${SO}/>`,
+    conf: `<circle cx="17" cy="26" r="11" fill="${PA}" ${SO}/><circle cx="31" cy="26" r="11" fill="${PT}" fill-opacity=".85" ${SO}/><path d="M21 8.5q3-4 6 0" fill="none" ${SO}/>`,
     idiom: `<path d="M6 12h15v7a3 3 0 1 0 0 6v11H6z" fill="${PT}" ${SO}/><path d="M24 12h18v24H24V25a3 3 0 1 1 0-6z" fill="${PA}" ${SO}/>`
   });
   const drawn = (name, cls = "art") => `<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true">${art[name]}</svg>`;
@@ -631,7 +632,7 @@
 
   /* ---------- 도표: 뜻별로 묶어 보는 정리 (외우는 기능 없음) ---------- */
   const DG = window.VD_DIAG || [], DGI = Object.fromEntries(DG.map(d => [d.id, d]));
-  const SECS = [["conn", "접속사 · 접속부사", "같은 뜻끼리, 품사만 다른 짝"], ["prep", "전치사", "뜻으로 고르는 전치사 어휘"], ["idiom", "숙어 · 짝 표현", "통째로 나오는 덩어리"]];
+  const SECS = [["conn", "접속사 · 접속부사", "같은 뜻끼리, 품사만 다른 짝"], ["prep", "전치사", "뜻으로 고르는 전치사 어휘"], ["idiom", "숙어 · 짝 표현", "통째로 나오는 덩어리"], ["conf", "헷갈리는 단어 쌍", "모양이 비슷해 함정으로 나오는 것"]];
   const SECN = Object.fromEntries(SECS.map(x => [x[0], x[1]]));
   // 단어장에서 같은 표현 찾기: 그대로 → be 빼고 → 끝 전치사 빼고 (be eligible for → eligible)
   let WIDX = null;
@@ -648,17 +649,18 @@
       ${SECS.map(([sec, name, sub]) => { const ds = DG.filter(d => d.sec === sec); return `<div class="dhead">${drawn(sec, "dth-s")}${esc(name)} <i>${esc(sub)}</i></div>
         <div class="dmap">${ds.map(d => { const n = d.rows.filter(r => findWord(r[0])).length; return `<a class="dtile" href="#chart/${d.id}"><b>${esc(d.t)}</b><span class="tiny muted">${esc(d.d)}</span><span class="dcount">${d.rows.length}개${n ? ` · 단어장 ${n}` : ""}</span></a>`; }).join("")}</div>`; }).join("")}`);
   }
+  const dRow = ([en, pos, ko, ex]) => { const w = findWord(en); return `<div class="dl-row">
+        <div class="dl-h"><div class="dl-main"><b class="dl-en">${esc(en)}</b>${pos ? `<i class="dpos">${esc(pos)}</i>` : ""}<span class="dl-ko">${esc(ko)}</span>
+          ${w ? `<button class="dday" data-act="dword" data-id="${w.id}">${esc(LVNAME[w.lv])} Day ${w.day}</button>` : ""}</div>
+          <button class="iconbtn sm" data-act="say-t" data-t="${esc(en.replace(/\(.*?\)/g, ""))}" aria-label="듣기">${svg("sound")}</button></div>
+        <p class="dl-ex">${esc(ex)}</p></div>`; };
   function viewChart(id) {
     const d = DGI[id]; if (!d) { location.hash = "#charts"; return; }
     const k = DG.indexOf(d), prev = DG[(k + DG.length - 1) % DG.length], nxt = DG[(k + 1) % DG.length];
     page("charts", `
       <header class="top"><a class="iconbtn" href="#charts" aria-label="뒤로">${svg("back")}</a><h1>${esc(d.t)}</h1><span style="width:42px"></span></header>
       <p class="muted" style="text-align:center;margin:0 0 12px">${esc(SECN[d.sec])} · ${esc(d.d)}</p>
-      <section class="card"><ul class="dlist">${d.rows.map(([en, pos, ko, ex]) => { const w = findWord(en); return `<li>
-        <div class="dl-h"><div class="dl-main"><b class="dl-en">${esc(en)}</b>${pos ? `<i class="dpos">${esc(pos)}</i>` : ""}<span class="dl-ko">${esc(ko)}</span>
-          ${w ? `<button class="dday" data-act="dword" data-id="${w.id}">${esc(LVNAME[w.lv])} Day ${w.day}</button>` : ""}</div>
-          <button class="iconbtn sm" data-act="say-t" data-t="${esc(en.replace(/\(.*?\)/g, ""))}" aria-label="듣기">${svg("sound")}</button></div>
-        <p class="dl-ex">${esc(ex)}</p></li>`; }).join("")}</ul></section>
+      <section class="card"><ul class="dlist ${d.pairs ? "pairs" : ""}">${(d.pairs ? d.rows.reduce((a, r, i) => (i % 2 ? a[a.length - 1].push(r) : a.push([r]), a), []) : d.rows.map(r => [r])).map(g => `<li>${g.map(dRow).join("")}</li>`).join("")}</ul></section>
       ${d.note ? `<div class="dnote"><span class="dlbl">꼭 기억할 것</span><ul>${d.note.map(x => `<li>${bold(x)}</li>`).join("")}</ul></div>` : ""}
       <div class="btns2"><a class="btn" href="#chart/${prev.id}">${svg("back")}${esc(prev.t)}</a><a class="btn" href="#chart/${nxt.id}">${esc(nxt.t)}${svg("next")}</a></div>`);
   }
