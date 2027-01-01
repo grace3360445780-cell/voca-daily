@@ -149,12 +149,12 @@
   const lvTag = lv => `<i class="tag lv-${lv}">${LVNAME[lv]}</i>`;
 
   /* ---------- 손그림 일러스트 (잉크 선 + 앱 색 3가지) ---------- */
-  const INK = "var(--ink)", PT = "var(--point)", PA = "var(--paper)";
+  const INK = "var(--edge)", PT = "var(--point)", PA = "var(--paper)";
   // 햄스터는 어두운 화면에서도 색이 그대로입니다
-  const H = { ink: "var(--h-ink)", pt: "var(--h-point)", pa: "var(--h-paper)", fur: "var(--h-fur)", fur2: "var(--h-fur2)" };
+  const H = { ink: "var(--h-ink)", edge: "var(--h-edge)", pt: "var(--h-point)", pa: "var(--h-paper)", fur: "var(--h-fur)", fur2: "var(--h-fur2)" };
   function hamster(mood, cls) {
     const INK = H.ink, PT = H.pt, PA = H.pa, FUR = H.fur, FUR2 = H.fur2;
-    const sw = 'stroke="' + INK + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+    const sw = 'stroke="' + H.edge + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
     const eyes = {
       happy: `<circle cx="45" cy="62" r="4.4" fill="${INK}"/><circle cx="75" cy="62" r="4.4" fill="${INK}"/><circle cx="46.5" cy="60.5" r="1.4" fill="${PA}"/><circle cx="76.5" cy="60.5" r="1.4" fill="${PA}"/>`,
       cheer: `<path d="M40 64q5-7 10 0M70 64q5-7 10 0" ${sw} fill="none"/>`,
@@ -176,16 +176,15 @@
       <circle cx="87" cy="33" r="12.5" fill="${FUR2}" ${sw}/><circle cx="87" cy="33" r="6" fill="${PT}" opacity=".55"/>
       <path d="M60 29c26 0 45 17 45 41s-20 40-45 40-45-16-45-40 19-41 45-41z" fill="${FUR}" ${sw}/>
       <path d="M60 62c16 0 28 10 28 23s-12 24-28 24-28-11-28-24 12-23 28-23z" fill="${PA}"/>
-      <path d="M52 40q3-5 8-5M68 38q3 1 4 4" ${sw} stroke-width="2.2" fill="none" opacity=".5"/>
       <ellipse cx="34" cy="74" rx="7" ry="4.4" fill="${PT}" opacity=".45"/><ellipse cx="86" cy="74" rx="7" ry="4.4" fill="${PT}" opacity=".45"/>
-      ${eyes}<path d="M57 69h6l-3 3z" fill="${INK}" ${sw} stroke-width="1.6"/>${mouth}
+      ${eyes}<path d="M57 69h6l-3 3z" fill="${INK}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>${mouth}
       <rect x="44" y="89" width="32" height="21" rx="3" fill="${PA}" ${sw} stroke-width="2.6"/><path d="M50 96h20M50 102h12" stroke="${PT}" stroke-width="2.6" stroke-linecap="round"/>
       <ellipse cx="44" cy="99" rx="7" ry="6" fill="${FUR2}" ${sw} stroke-width="2.6"/><ellipse cx="76" cy="99" rx="7" ry="6" fill="${FUR2}" ${sw} stroke-width="2.6"/>
       ${deco}</svg>`;
   }
   // 작은 손그림: 해바라기씨(연속), 도장(완료 Day), 쪽지(오답), 달력(복습)
   const art = {
-    seed: `<path d="M24 6c8 6 11 18 7 28-2 5-5 8-7 8s-5-3-7-8C13 24 16 12 24 6z" fill="${PA}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 11v26M19 16q-2 9 1 19M29 16q2 9-1 19" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+    seed: `<path d="M24 6c8 6 11 18 7 28-2 5-5 8-7 8s-5-3-7-8C13 24 16 12 24 6z" fill="${INK}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 12v25M19.5 17q-1.5 9 1 18M28.5 17q1.5 9-1 18" stroke="${PA}" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="21" cy="15" rx="1.6" ry="3" fill="${PT}" opacity=".9"/>`,
     stamp: `<circle cx="24" cy="24" r="17" fill="${PT}" stroke="${INK}" stroke-width="2.6"/><circle cx="24" cy="24" r="12" fill="none" stroke="${PA}" stroke-width="2" stroke-dasharray="3 3"/><path d="M17 24.5l5 5 9-10" stroke="${PA}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
     memo: `<path d="M10 7h22l7 7v27H10z" fill="${PA}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 7v7h7" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/><path d="M18 21l12 12M30 21L18 33" stroke="${PT}" stroke-width="3.4" stroke-linecap="round"/>`,
     cal: `<rect x="8" y="11" width="32" height="29" rx="4" fill="${PA}" stroke="${INK}" stroke-width="2.6"/><path d="M8 19h32" stroke="${INK}" stroke-width="2.6"/><path d="M16 7v8M32 7v8" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="29" r="5" fill="${PT}"/>`
