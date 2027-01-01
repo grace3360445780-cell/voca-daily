@@ -153,7 +153,7 @@
   // 햄스터는 어두운 화면에서도 색이 그대로입니다
   const H = { ink: "var(--h-ink)", edge: "var(--h-edge)", pt: "var(--h-point)", pa: "var(--h-paper)", fur: "var(--h-fur)", fur2: "var(--h-fur2)" };
   function hamster(mood, cls) {
-    // 새 보리: 볼주머니가 빵빵한 둥근 몸, 얇은 붉은 갈색 윤곽, 해바라기씨를 두 손으로 든 모습
+    // 보리: 둥근 몸, 얇은 붉은 갈색 윤곽, 배 위에 모은 두 손
     const E = H.edge, EY = H.ink, PT = H.pt, PA = H.pa, FUR = H.fur, FUR2 = H.fur2;
     const ln = `stroke="${E}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"`;
     const body = "M60 26C86 26 100 44 100 68C100 94 84 110 60 110C36 110 20 94 20 68C20 44 34 26 60 26Z";
@@ -177,14 +177,11 @@
       <ellipse cx="38" cy="31" rx="10" ry="9.5" fill="${FUR2}" ${ln}/><ellipse cx="38" cy="32" rx="5" ry="4.6" fill="${PT}" opacity=".45"/>
       <ellipse cx="82" cy="31" rx="10" ry="9.5" fill="${FUR2}" ${ln}/><ellipse cx="82" cy="32" rx="5" ry="4.6" fill="${PT}" opacity=".45"/>
       <ellipse cx="44" cy="109" rx="8" ry="5" fill="${FUR2}" ${ln}/><ellipse cx="76" cy="109" rx="8" ry="5" fill="${FUR2}" ${ln}/>
-      <circle cx="24" cy="76" r="14" fill="${FUR}" ${ln}/><circle cx="96" cy="76" r="14" fill="${FUR}" ${ln}/>
       <path d="${body}" fill="${FUR}" ${ln}/>
-      <circle cx="24" cy="76" r="12.8" fill="${FUR}"/><circle cx="96" cy="76" r="12.8" fill="${FUR}"/>
       <path d="M60 58c19 0 31 12 31 27s-13 23-31 23-31-8-31-23 12-27 31-27z" fill="${PA}"/>
       <ellipse cx="34" cy="75" rx="7" ry="4.5" fill="${PT}" opacity=".35"/><ellipse cx="86" cy="75" rx="7" ry="4.5" fill="${PT}" opacity=".35"/>
       ${eyes}<ellipse cx="60" cy="70" rx="3" ry="2.2" fill="${PT}"/>${mouth}
-      <path d="M60 80c6 5 8 12 5 18-1.5 3-3.5 4.5-5 4.5s-3.5-1.5-5-4.5c-3-6-1-13 5-18z" fill="${E}"/><path d="M60 85v14M56.6 88.5q-.8 5 .8 9M63.4 88.5q.8 5-.8 9" stroke="${PA}" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-      <ellipse cx="50" cy="93" rx="6" ry="5" fill="${FUR2}" ${ln}/><ellipse cx="70" cy="93" rx="6" ry="5" fill="${FUR2}" ${ln}/>
+      <ellipse cx="51" cy="92" rx="6" ry="5" fill="${FUR2}" ${ln}/><ellipse cx="69" cy="92" rx="6" ry="5" fill="${FUR2}" ${ln}/>
       ${deco}</svg>`;
   }
   // 작은 손그림: 해바라기씨(연속), 도장(완료 Day), 쪽지(오답), 달력(복습)
